@@ -1,0 +1,139 @@
+/* About page */
+#site-header.solid.at-top { border-color: transparent; }
+#lead:hover img { transform: none; }
+.fact-link { @apply underline decoration-ink/25 decoration-1 underline-offset-4 transition-colors duration-300 hover:decoration-ink; }
+
+/* Principles: photos sit with their text on phones, and in one held frame on desktop */
+.rule { @apply border-t border-line pb-40 pt-20; }
+.rule:last-child { @apply pb-0; }
+.rule .shot { @apply mb-20 aspect-[4/3]; }
+@media (min-width: 1152px) {
+  #rules { --fh: min(41.25rem, 100vh - 8rem); --rh: max(17.5rem, 46vh); padding-bottom: max(0px, (var(--fh) - var(--rh)) / 2 + 2.0625rem); }
+  .rule { @apply flex flex-col justify-center py-0; min-height: var(--rh); }
+  .rule:first-child { border-top-color: transparent; }
+  .rule:last-child { @apply pb-0; }
+  .rule .shot { display: none; }
+  .rule h3, .rule p { transition: color .5s; }
+  .js .rule:not(.on) h3 { color: #918e8f; }
+  .js .rule:not(.on) p { color: #757273; }
+  #frame { position: sticky; top: calc(4.125rem + (100vh - 4.125rem - var(--fh)) / 2); --fh: min(41.25rem, 100vh - 8rem); height: var(--fh); overflow: hidden; border-radius: .25rem; }
+  #frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transition: clip-path .9s cubic-bezier(.65, 0, .2, 1); }
+  #frame img.up { clip-path: inset(0); }
+}
+
+/* Process: the finished level is drawn over the rough ground */
+#run { --p: 1; }
+.level { position: relative; height: 5.5rem; }
+.level svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.level path { vector-effect: non-scaling-stroke; }
+.ground { fill: none; stroke: #a8a3a2; stroke-width: 1.2; }
+.grade { fill: none; stroke: #222021; stroke-width: 2; }
+.done { clip-path: inset(-10px calc(100% - var(--p) * 100%) -10px 0); clip-path: polygon(0 -20%, calc(var(--p) * 100%) -20%, calc(var(--p) * 100%) 120%, 0 120%); }
+.level i { position: absolute; left: calc((var(--n) - 1) * 25%); top: calc(65% - (var(--n) - 1) * 7.5%); width: .6875rem; height: .6875rem; margin: -.34375rem 0 0 -.34375rem; border-radius: 50%; border: 2px solid #222021; background: #fefcfd; transition: background-color .4s; }
+.level i:first-child { margin-left: 0; }
+.level i.on { background: #222021; }
+.stages { @apply mt-32 grid gap-28; }
+.stage { @apply border-t border-line pt-14; }
+@media (min-width: 1152px) {
+  .level { height: 12.5rem; }
+  .level i::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: calc(4.375rem + (var(--n) - 1) * .9375rem); margin-left: -.5px; background: #d5d0cf; }
+  .level i:first-child::after { left: 0; margin-left: 0; }
+  .stages { @apply mt-0 grid-cols-4 gap-0; }
+  .stage { @apply border-t-0 pr-27 pt-18; }
+  .stage h3 { transition: color .5s; }
+  .stage:not(.on) h3 { color: #757273; }
+}
+
+/* While it draws, the section stays still: #held is taller than the screen and its sheet sticks inside it */
+#process:has(.hold) { padding-top: 0; padding-bottom: 0; }
+.hold { height: 350vh; height: 350svh; }
+.hold > div { @apply sticky top-0 flex flex-col justify-center pt-66; height: 100vh; height: 100svh; }
+@media (max-width: 1151px) { .hold .level { height: min(24vh, 13rem); } }
+@media (min-width: 640px) and (max-width: 1151px) {   /* tablets: each step under its own dot */
+  .hold .level { height: min(32vh, 24rem); }
+  .hold .stages { @apply grid-cols-4 gap-0; }
+  .hold .stage { @apply pr-20; }
+  .hold .stage h3 { transition: color .5s; }
+  .hold .stage:not(.on) h3 { color: #757273; }
+}
+@media (max-width: 639px) {   /* the four
+ steps are taller than a phone, so they take turns */
+  .hold .stage { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+  .hold .stage.now { opacity: 1; visibility: visible; transition-delay: .15s; }
+}
+
+/* Scope charts: one block per item, both charts on the same scale of eight */
+#charts h3 { @apply flex flex-col gap-10 text-15.5 leading-22 text-mute lg:text-17 lg:leading-24; }
+#charts h3 span { @apply -ml-4 text-80 font-light leading-72 tracking-[-0.04em] text-ink lg:-ml-6 lg:text-120 lg:leading-104; }
+.bars { @apply mt-28 border-b border-line lg:mt-40; }
+.bars > li { @apply border-t border-line; }
+.bar summary { @apply grid cursor-pointer list-none grid-cols-[6rem_1fr_1.25rem_.875rem] items-center gap-12 py-14 text-15.5 leading-22 lg:grid-cols-[8rem_1fr_1.5rem_.875rem] lg:gap-16 lg:py-15 lg:text-17; }
+.bar summary::-webkit-details-marker { display: none; }
+.bar b { @apply text-right font-mono text-14 font-normal lg:text-15; }
+.bar .plus { @apply h-14 w-14 text-mute transition-transform duration-500; }
+.bar[open] .plus { @apply rotate-45; }
+.units { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+.units i { @apply relative h-12 bg-ink; transition: opacity .01s calc(var(--k, 0) * 60ms), background-color .2s; }
+.units i:last-child { border-radius: 0 .1875rem .1875rem 0; }
+.wait .units i { opacity: 0; }
+.bar > div { @apply pb-24 text-15 leading-23 text-mute lg:pl-144 lg:pr-40; }
+.bar ul { @apply mb-14 grid gap-6; }
+.bar li { @apply relative pl-14; }
+.bar li::before { content: ''; @apply absolute left-0 top-9 h-4 w-4 bg-mute; }
+.bar a { @apply text-ink; }
+@media (hover: hover) {
+  .bars:hover .units i { background: #b5b0af; }
+  .bars:hover .bar:hover .units i { background: #6f6b6c; }
+  .bars:hover .bar .units i:hover { background: #222021; }
+  .units i:hover::after { content: attr(data-t); position: absolute; left: 0; top: calc(100% + .5rem); z-index: 5; width: max-content; max-width: 17rem; pointer-events: none; @apply rounded-card bg-coal px-12 py-8 text-14 not-italic leading-20 text-paper; }
+  .units i:nth-child(n+5):hover::after { left: auto; right: 0; }
+}
+/* Desktop: each row stands up as a tower on a shared ground line, and one panel below lists what the chosen tower holds */
+#pick { display: none; }
+@media (min-width: 1152px) {
+  #charts h3 { @apply flex-row items-end gap-20; }
+  #charts h3 span { @apply shrink-0; }
+  .js .bars { @apply mt-20 grid grid-cols-6 border-0; }
+  .js .bars > li { @apply flex border-0; }
+  .js .bar { @apply flex w-full; }
+  .js .bar::details-content { display: contents; }
+  .js .bar > div, .js .bar .plus { display: none; }
+  .js .bar summary { @apply flex h-248 w-full flex-col items-stretch justify-end gap-0 p-0 text-15 leading-20; }
+  .js .bar summary > span:first-child { @apply order-3 border-t border-ink pt-12 text-mute transition-colors duration-200; }
+  .js .bar b { @apply order-1 mb-8 text-left text-mute transition-colors duration-200; }
+  .js .units { @apply order-2 mr-16 flex flex-col-reverse; gap: 2px; }
+  .js .units i { @apply h-22; background: #bab5b4; border-radius: 0; }
+  .js .units i:last-child { border-radius: .1875rem .1875rem 0 0; }
+  .js .bars .bar:hover .units i { background: #858182; }
+  .js .bars .bar.on .units i { background: #222021; }
+  .js .bars .bar.on .units i:hover { background: #6f6b6c; }
+  .js .bar.on b, .js .bar.on summary > span:first-child { @apply text-ink; }
+  .js .bar.on summary > span:first-child { background: linear-gradient(#222021, #222021) no-repeat 0 0 / calc(100% - 1rem) 2px; }
+  .js .units i:hover::after { content: none; }
+  .js #pick { @apply mt-28 grid grid-cols-4 rounded-card bg-[#f3f1f0] px-28 py-28; }
+  #pick h4 { @apply text-30 leading-36 tracking-[-0.026em]; }
+  #pick .of { @apply mt-6 font-mono text-13 leading-20 text-mute; }
+  #pick a { @apply mt-20 inline-block text-15 leading-23; }
+  #pick ul { @apply col-span-3 grid grid-cols-3 content-start gap-x-27 gap-y-14 text-15.5 leading-23; }
+  #pick li { @apply border-t border-ink/15 pt-10 transition-opacity duration-200; }
+  #pick ul.one li:not(.at) { opacity: .4; }
+  #pick.swap > * { animation: pick-in .4s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes pick-in { from { opacity: 0; transform: translateY(.5rem); } }
+}
+
+.record { @apply mt-20 grid grid-cols-2 gap-x-20 border-t border-ink lg:grid-cols-4 lg:gap-x-27; }
+.record > div { @apply flex flex-col-reverse justify-end pt-28 lg:pt-36; }
+.record dd { @apply text-50 font-light leading-50 tracking-[-0.04em] lg:text-80 lg:leading-72; }
+.record dt { @apply mt-14 text-15.5 font-medium leading-22 lg:text-17 lg:leading-24; }
+.record dt span { @apply mt-2 block text-14 font-normal leading-20 text-mute lg:text-15 lg:leading-22; }
+
+/* Client rows */
+.who { @apply relative flex flex-col border-t border-white/15 py-24 pr-44; }
+.who .go { @apply absolute right-0 top-32 h-18 w-18 transition-transform duration-500; }
+@media (min-width: 1152px) {
+  .who { @apply grid grid-cols-2 items-center gap-27 py-34 pr-0; }
+  .who .go { @apply top-1/2 -mt-10 h-20 w-20; }
+  .who > span:not(.go) { transition: transform .5s cubic-bezier(.2, .7, .2, 1), opacity .4s; }
+  .who:hover > span:first-child { transform: translateX(.75rem); }
+  .who:hover .go { transform: translateX(-.75rem); }
+}

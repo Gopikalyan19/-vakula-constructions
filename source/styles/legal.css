@@ -1,0 +1,19 @@
+/* Privacy Policy and Terms of Service */
+#site-header.solid.at-top { border-color: transparent; }
+.facts { @apply grid grid-cols-2 border-t border-ink lg:grid-cols-4; }
+.facts > div { @apply border-b border-line py-16 pr-16 lg:py-22; }
+.facts dt { @apply font-mono text-13 leading-20 text-mute; }
+.facts dd { @apply mt-4 text-19 leading-26 tracking-[-0.012em] lg:text-22 lg:leading-30; }
+/* Four columns, shared with the facts above: contents, heading, and two for the text */
+.toc { @apply hidden border-t border-line pr-20 pt-25 lg:sticky lg:top-66 lg:block; }
+.toc a { @apply inline-flex gap-16 py-5 text-15 leading-22 text-mute transition-colors duration-200 hover:text-ink; }
+.toc span { @apply font-mono text-13; }
+.toc a[aria-current] { @apply text-ink; }
+.toc p { @apply mt-28 text-14 leading-20 text-mute; }
+.prose-legal section { @apply scroll-mt-54 lg:scroll-mt-66 border-t border-line pb-36 pt-20 sm:grid sm:grid-cols-3 lg:pb-52 lg:pt-24; }
+.prose-legal section:last-of-type { @apply pb-0; }
+.prose-legal h2 { @apply pr-20 text-22 leading-30 tracking-[-0.014em] lg:text-26 lg:leading-34; }
+.prose-legal section > div { @apply mt-14 grid gap-14 text-16 leading-26 sm:col-span-2 sm:mt-2 lg:mt-4 lg:text-17 lg:leading-28; }
+.prose-legal ul { @apply grid gap-8; }
+.prose-legal li { @apply relative pl-18 before:absolute before:left-0 before:top-11 before:h-4 before:w-4 before:bg-mute before:content-['']; }
+.prose-legal section a { @apply underline decoration-ink/25 underline-offset-4 transition-colors duration-300 [overflow-wrap:anywhere] hover:decoration-ink; }

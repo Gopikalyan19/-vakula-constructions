@@ -1,0 +1,126 @@
+@property --p { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --f { syntax: '<number>'; inherits: true; initial-value: 1; }
+@layer components {
+  /* Section drawing: --p is how much of a stage is drawn, --s its line colour */
+  #draw { fill: none; stroke-width: 1.2; stroke-linejoin: round; }
+  .st { --s: #a39e9d; }
+  .st, .ghost { stroke: var(--s); }
+  .dz > :not(.f) { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p)); transition: stroke .5s; }
+  .d { stroke-width: .7; stroke-opacity: .6; }   /* fine detail */
+  .h { stroke-width: 2.4; }                      /* heavy cut line */
+  .f { stroke: none; opacity: calc(var(--p) * var(--f, 1)); }
+  .st { opacity: min(1, calc(var(--p) * 40)); }
+  .st.on { --s: #fefcfd; stroke-width: 1.6; }
+  .ghost { --s: #4b4748; --f: 0; transition: stroke .6s, --f .6s; animation: ink 2.4s ease-out both; }
+  .idle .ghost { --s: #b9b4b3; --f: 1; }   /* before the scroll starts: the finished drawing */
+  #draw .lbl { stroke: none; font-family: 'Overpass Mono', monospace; fill: #fefcfd; font-size: var(--fs, 14px); letter-spacing: -.01em; opacity: 0; transition: opacity .4s; }
+  #draw .lbl text { stroke: #262425; stroke-width: .5em; paint-order: stroke; }
+  #draw .lbl line { stroke: #fefcfd; stroke-width: .8; }
+  #draw .lbl.on { opacity: 1; }
+  @keyframes ink { from { --p: 0; } to { --p: 1; } }
+  .step-bar { @apply relative h-px w-full bg-[#6b6768] after:absolute after:inset-0 after:origin-left after:scale-x-[var(--w,0)] after:bg-cream; }
+  /* Live mode: the scene holds still while the packages are drawn; without it everything is simply laid out */
+  #scene { overflow: hidden; }
+  @media (min-width: 1152px) {   /* the drawing fills the screen from edge to edge, and the words sit in the sky above the bridge */
+    #draw { overflow: visible; }
+    .live #draw { position: absolute; inset: auto 0 0; margin: 0; width: 100%; height: min(1.23 * (100svh - 19.5rem), 100svh - 8.5rem, 62vw); }
+    .live #panels { position: absolute; inset: 7rem 27rem auto 1.6875rem; max-width: 72rem; height: 11.75rem; margin: 0; }
+    .live #steps { margin-top: auto; }
+    .live .panel { display: grid; grid-template-columns: 20rem 1fr; gap: 2.5rem; }
+    .live .panel ul { display: block; columns: 2; column-gap: 1.75rem; margin-top: 1.75rem; }
+    .live .panel ul li { break-inside: avoid; margin-bottom: .5rem; }
+    .live .panel:first-child { grid-template-columns: 23rem 1fr; }
+    .live .panel:first-child > div:last-child { padding-top: 2.25rem; }
+  }
+  .live #scene { @apply sticky top-0 h-[100svh] overflow-hidden; }
+  .live .panel { @apply invisible absolute inset-x-0 top-0 translate-y-16 opacity-0 transition-all duration-500 }
+  .live .panel.on { @apply visible translate-y-0 opacity-100; }
+  /* Short phones: smaller text, and a list that is still too long slides up as you scroll */
+  .tight #packages { @apply pb-12 pt-86; }
+  .tight #panels { @apply mt-14; }
+  .tight .panel h2 { @apply mt-4 text-20 leading-24; }
+  .tight .panel h1 { @apply mt-6 text-28 leading-32; }
+  .tight .panel h1 + p, .tight .panel > div:last-child > p { @apply mt-10 text-14 leading-20; }
+  .tight .panel ul { @apply mt-10 gap-5 text-12.5 leading-16; }
+  .tight .panel ul li::before { top: .375rem; }
+  .tight #steps { @apply mt-8; }
+  .tight #steps button { @apply py-4; }
+  .tight #steps .step-bar { @apply mb-6; }
+  .slide #panels { overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 1.25rem), transparent); mask-image: linear-gradient(#000 calc(100% - 1.25rem), transparent); }
+  .slide .panel { transition-property: opacity, visibility, transform; }
+  @media (max-width: 1151px) {
+    .far { display: none; }
+    .live #packages > div:first-child { position: relative; }   /* the drawing fades in below the navbar instead of being cut */
+    .live #packages > div:first-child::before { content: ''; position: absolute; inset: 0 -1.25rem auto; height: 1.75rem; z-index: 1; pointer-events: none; background: linear-gradient(#262425, rgb(38 36 37 / 0)); }
+  }
+  @media (max-width: 1151px) and (max-height: 599px) and (orientation: landscape) {   /* phone held sideways: drawing left, words right */
+    .live #packages { padding-top: 4.75rem; }
+    .live #packages > div:first-child::before { right: 44%; }
+    .live #packages > div:first-child { flex-direction: row; gap: 1.25rem; }
+    .live #draw { width: calc(56% + 1.25rem); height: 100%; margin-right: 0; }
+    .live #panels { margin-top: 0; }
+  }
+  #build:not(.live) .panel:first-child > div:last-child { @apply lg:mt-20; }
+  #build:not(.live) .only-live { display: none; }
+  #build:not(.live) #panels { @apply grid gap-40 sm:grid-cols-2 lg:mt-40 lg:grid-cols-3; }
+  #build:not(.live) .panel:first-child { @apply sm:col-span-2 lg:col-span-3; }
+  /* Sector panels */
+  .sec { @apply relative scroll-mt-80 lg:scroll-mt-230 min-w-0 overflow-hidden rounded-card bg-coal text-paper transition-[flex-grow,height] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] max-lg:h-72 lg:flex-[1_1_0]; }
+  .sec > img { @apply absolute left-1/2 top-1/2 h-full w-full min-w-full -translate-x-1/2 -translate-y-1/2 object-cover lg:w-840 lg:max-w-none; }
+  .sec::before { content: ''; @apply absolute inset-0 z-[1] bg-[#171310]/50 transition-colors duration-500; }
+  .sec:hover::before { @apply bg-[#171310]/35; }
+  .sec::after { content: ''; @apply pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-[#171310]/95 via-[#171310]/55 to-transparent opacity-0 transition-opacity duration-500; }
+  .sec.open { @apply max-lg:h-440 lg:flex-[6.4_1_0]; }
+  .sec.open::before { @apply bg-transparent; }
+  .sec.open::after { @apply opacity-100; }
+  .sec > button { @apply absolute inset-0 z-[2] flex items-center gap-14 px-17 text-left text-16 font-medium leading-20 tracking-[-0.010em] focus-visible:outline-offset-[-6px] lg:flex-col lg:items-start lg:justify-between lg:py-20; }
+  .sec > button b { @apply font-medium; }
+  .sec > button span { @apply lg:rotate-180 lg:self-start lg:whitespace-nowrap lg:[writing-mode:vertical-rl]; }
+  .sec.open > button { @apply max-lg:items-start max-lg:pt-20; }
+  .sec.open > button span { @apply opacity-0; }
+  .sec .in { @apply pointer-events-none invisible absolute inset-x-0 bottom-0 z-[3] p-17 opacity-0 transition-opacity duration-300 lg:w-760 lg:p-27; }
+  .sec.open .in { @apply visible opacity-100 delay-300 duration-500; }
+  .chip { @apply rounded-full border border-white/35 px-13 py-5 text-13 leading-18 tracking-[0em]; }
+  /* Package chart: dark block = core, light block = as needed */
+  .blk { @apply flex h-44 w-full origin-left scale-x-0 items-center justify-center rounded-card text-13 font-medium leading-16 tracking-[0em] transition-[transform,background-color] duration-500 lg:h-72 lg:text-14; transition-delay: calc(var(--i) * 40ms), 0s; }
+  .seen .blk, html:not(.js) .blk { @apply scale-x-100; }
+  .b2 { @apply bg-coal text-paper; }
+  .b1 { @apply bg-[#eceae9] text-[#5c595a]; }
+  .b0 { @apply text-[#b3afb0]; }
+  .mx tbody tr { @apply transition-opacity duration-300; }
+  @media (hover: hover) { .mx tbody:hover tr:not(:hover) { opacity: .35; } }
+  .thumb { @apply hidden h-72 w-88 shrink-0 rounded-card object-cover lg:block; }
+}
+@layer components {
+  /* Enquiry sentence: the two choices look like underlined words */
+  .pick { @apply leading-40 lg:leading-66 max-w-full cursor-pointer appearance-none text-ellipsis rounded-none border-b-2 border-ink bg-transparent bg-no-repeat pb-0 pr-28 text-ink transition-colors duration-300 hover:border-[#a3a0a1] lg:pr-42; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23222021' stroke-width='1.4'%3E%3Cpath d='m2 4.5 5 5 5-5'/%3E%3C/svg%3E"); background-position: right .1em center; background-size: .5em; }
+  .pick option { @apply bg-paper text-16 tracking-normal; }
+}
+@layer components {
+  /* Menu that opens under an underlined choice */
+  .pick { @apply whitespace-nowrap text-left; }
+  .open > .pick { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23222021' stroke-width='1.4'%3E%3Cpath d='m2 9.5 5-5 5 5'/%3E%3C/svg%3E"); }
+  .pick-list { @apply invisible absolute left-0 top-full z-20 mt-10 w-max min-w-264 max-w-[calc(100vw-2.5rem)] -translate-y-6 rounded-[0.75rem] border border-line bg-paper p-6 text-16 leading-22 tracking-[0em] opacity-0 shadow-[0_18px_50px_rgba(0,0,0,.14)] outline-none transition-[opacity,transform,visibility] duration-200 lg:min-w-300; }
+  .pick-list.up { @apply bottom-full top-auto mb-10 mt-0 translate-y-6; }
+  .open > .pick-list { @apply visible translate-y-0 opacity-100; transition: opacity .2s, transform .2s; }
+  .pick-list li { @apply flex cursor-pointer items-center justify-between gap-24 rounded-[0.5rem] px-14 py-11 text-[#5c595a] transition-colors duration-150; }
+  .pick-list li.at { @apply bg-[#f3f1f1] text-ink; }
+  .pick-list li[aria-selected=true] { @apply font-medium text-ink; }
+  .pick-list li::after { content: ''; @apply h-7 w-7 shrink-0 rounded-full; }
+  .pick-list li[aria-selected=true]::after { @apply bg-ink; }
+}
+@layer components {
+  /* Tipper truck: --c is its colour, --h the colour of windows and hubs */
+  .rig { @apply absolute bottom-0 right-20 h-34 w-72 overflow-visible lg:right-27 lg:h-46 lg:w-96; --c: #222021; --h: #fefcfd; }
+  .js .rig { visibility: hidden; }
+  .tk { fill: var(--c); stroke: none; }
+  .tk-h { fill: var(--h); stroke: none; }
+  .tk-l { fill: none; stroke: var(--h); stroke-width: 1.2; }
+  .wh { transform-box: fill-box; transform-origin: center; }
+  .bed { transform-origin: 6px 29px; }
+  .load { transform-origin: 6px 12px; }
+  .sway { transform-origin: 72px 36px; }
+  .pile { transform-box: fill-box; transform-origin: 50% 100%; fill: #8d8887; }
+  .stone { fill: #8d8887; opacity: 0; }
+  .puff { fill: #b9b4b2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+}

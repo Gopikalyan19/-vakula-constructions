@@ -1,0 +1,13 @@
+# Privacy Policy. Change UPDATED whenever the wording changes.
+UPDATED="25 December 2026"
+. pages/legal-parts.sh
+part "What you send us" "When you make an enquiry, we receive what you choose to include:" "<ul><li>Your name, company or agency, and phone number</li><li>Your email address, or your number if you message us on WhatsApp</li><li>The site location, the work you need, and your timeline</li><li>Any drawings, bills of quantities, or other files you attach</li></ul>"
+part "How the enquiry form works" "The form on our Contact page writes your message in your own browser. This website does not send or store what you type." "Your enquiry reaches us only when you send it yourself from your email app or WhatsApp. Those services handle your message under their own privacy policies."
+part "How we use it" "We use your details to reply to you, review your project, prepare a price, and keep a record of work we discuss or carry out." "We do not sell your details."
+part "Who can see it" "Your enquiry is seen by the people at Vakula Constructions who work on it. We share details outside the company only when needed:" "<ul><li>With consultants, suppliers, or subcontractors who help us review or price your project</li><li>With service providers that run our email and messaging</li><li>With authorities, when the law requires it</li></ul>"
+part "Cookies and tracking" "This website sets no cookies and uses no analytics or advertising trackers." "The company that hosts the website may keep basic technical records of visits, such as IP address, browser type, and time, to keep it secure and running."
+part "How long we keep it" "We keep enquiries for as long as we need them to reply and to follow up on your project. If we work together, we keep project records for as long as the contract and the law require."
+part "Your choices" "You can ask us what details we hold about you, and ask us to correct or delete them. You can also withdraw your permission for us to use them." "Email $MAILTO. We may need to confirm who you are first, and we may have to keep some records where the law requires it."
+part "Changes to this policy" "If we change how we handle your details, we will update this page and the date on it."
+part "Questions or complaints" "Write to us at $MAILTO and we will look into it."
+legal "Privacy Policy" "Your details, <br>kept simple." "What happens to the information you share with Vakula Constructions through this website, email, phone, or WhatsApp." "$(fact Cookies None)$(fact Trackers None)$(fact "Saved by this site" Nothing)$(fact "Details used to" "Reply and price")"

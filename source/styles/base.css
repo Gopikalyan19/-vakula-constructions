@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (min-width: 1152px) { html { font-size: clamp(13px, 1.086957vw, 20px); } }
+  body { -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  button { -webkit-tap-highlight-color: transparent; }
+}
+@layer components {
+  /* Preloader: logo over a ruler; the pale cover shrinks to the right as the page loads, then the sheet lifts */
+  #pre { @apply fixed inset-0 bg-paper; z-index: 100; display: none; }
+  .loading #pre { display: grid; place-items: center; }
+  #pre > div { @apply relative w-220 lg:w-280; }
+  #pre img { @apply block h-auto w-full; }
+  #pre b { @apply mt-22 block h-10 w-full lg:mt-28; background: repeating-linear-gradient(90deg, #222021 0 1px, transparent 1px calc((100% - 1px) / 26)); }
+  #pre i { @apply absolute -inset-2 bg-paper; opacity: .86; transform-origin: right; }
+  .loaded #pre { transform: translateY(-100%); transition: transform .6s cubic-bezier(.7, 0, .2, 1); }
+  img[data-photo] { background: rgb(128 125 126 / .14); }   /* photo still on its way */
+  #site-header { @apply border-b border-transparent transition-[background-color,color,border-color,height] duration-300; }
+  #site-header.solid { @apply border-line bg-paper text-ink lg:h-66; }
+  .logo-dark, .solid .logo-light { display: none; }
+  .solid .logo-dark { display: block; }
+  .nav-link { @apply relative flex items-center gap-6 py-10 text-15 font-medium leading-20 tracking-[0em] after:absolute after:inset-x-0 after:bottom-5 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100; }
+  .nav-link[aria-current]::after { transform: scaleX(1); }
+  /* Tinted with the navbar's own text colour, so they turn light or dark with it */
+  .round { @apply relative flex h-34 w-34 after:absolute after:-inset-5 lg:h-40 lg:w-40 lg:after:hidden shrink-0 items-center justify-center rounded-full transition-colors duration-300; background-color: color-mix(in srgb, currentColor 16%, transparent); }
+  .round svg { @apply max-lg:h-17 max-lg:w-17; }
+  .round:hover { background-color: color-mix(in srgb, currentColor 28%, transparent); }
+  .solid .round { background-color: color-mix(in srgb, currentColor 7%, transparent); }
+  .solid .round:hover { background-color: color-mix(in srgb, currentColor 14%, transparent); }
+  .nav-cta { @apply bg-paper text-ink hover:bg-cream; }
+  /* Phone menu: a white sheet that unrolls from under the navbar, as tall as its content */
+  .menu-word { @apply w-38 text-right max-[359px]:hidden; }
+  #menu { clip-path: inset(0 0 100% 0); transition: clip-path .35s cubic-bezier(.6, 0, .2, 1); }
+  #menu.shown { clip-path: inset(0); transition-duration: .55s; transition-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  #menu::backdrop { background: rgb(34 32 33 / .6); opacity: 0; transition: opacity .35s; }
+  #menu.shown::backdrop { opacity: 1; }
+  .m-list > li { @apply border-b border-line last:border-0; }
+  .m-link { @apply flex min-h-60 flex-1 items-center justify-between text-28 leading-32 tracking-[-0.015em]; }
+  .m-link[aria-current]::before { content: ''; @apply mr-12 h-7 w-7 shrink-0 bg-ink; }
+  .m-link[aria-current] { @apply justify-start; }
+  .m-link[aria-current] .m-go { display: none; }
+  .m-bar { transform-origin: center; transition: transform .4s; }
+  .open .m-bar { transform: scaleY(0); }
+  .m-rule { @apply block h-10 w-full; background: repeating-linear-gradient(90deg, #222021 0 1px, transparent 1px calc((100% - 1px) / 26)); clip-path: inset(0 100% 0 0); }
+  .shown .m-rule { clip-path: inset(0); transition: clip-path .9s .2s cubic-bezier(.6, 0, .1, 1); }
+  .m-list > li, .m-foot a { opacity: 0; transform: translateY(-.5rem); }
+  .shown .m-list > li, .shown .m-foot a { opacity: 1; transform: none; transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(.08s + var(--i, 5) * .04s); }
+  .m-list > li:nth-child(1) { --i: 0; } .m-list > li:nth-child(2) { --i: 1; } .m-list > li:nth-child(3) { --i: 2; } .m-list > li:nth-child(4) { --i: 3; } .m-list > li:nth-child(5) { --i: 4; }
+  .solid .nav-cta { @apply bg-coal text-paper hover:bg-[#454243]; }
+  #drop-panel { @apply invisible translate-y-6 opacity-0 transition-all duration-200; }
+  [aria-expanded=true] + #drop-panel { @apply visible translate-y-0 opacity-100; }
+  [aria-expanded=true] > .caret { @apply rotate-180; }
+  .sub { @apply invisible translate-y-6 opacity-0 transition-all duration-200; }
+  .has-sub:is(:hover, :focus-within) .sub { @apply visible translate-y-0 opacity-100; }
+  .has-sub:is(:hover, :focus-within) .caret { @apply rotate-180; }
+  .drop-link { @apply block py-7 text-15 font-medium leading-20 tracking-[0em] transition-colors duration-200 hover:text-ink; }
+  :is(#drop-panel ul, .sub ul):hover a:not(:hover) { @apply text-mute; }
+  .eyebrow { @apply flex font-mono items-center gap-8 text-13 leading-20 tracking-[-0.009em] text-mute before:h-4 before:w-4 before:bg-current before:content-['']; }
+  .h-sec { @apply text-28 leading-36 tracking-[-0.028em] lg:text-35 lg:leading-44.5; }
+  /* Company name in the About statement: a little bolder, with a line that draws in under it */
+  .plate { font-weight: 500; padding-bottom: .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(#222021, #222021) no-repeat 0 100% / 0 max(1.5px, .05em); transition: background-size 1s cubic-bezier(.6, 0, .1, 1) .15s; }
+  .plate.on { background-size: 100% max(1.5px, .05em); }
+  .link { @apply relative inline-flex items-center gap-8 pb-1 text-15.5 font-medium leading-24 tracking-[-0.014em] before:absolute before:inset-x-0 before:bottom-0 before:h-px before:bg-current before:opacity-15 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100; }
+  .link svg, .pill svg { @apply h-14 w-14 transition-transform duration-300; }
+  .link:hover svg, .pill:hover svg { @apply translate-x-3; }
+  /* Points on the flyover video, and the card they open */
+  #spots { transition: opacity .5s; }
+  #spots.away { opacity: 0; pointer-events: none; }
+  .spot { @apply absolute left-0 top-0 -ml-22 -mt-22 flex h-44 items-center text-ink; }
+  .spot i { @apply relative mx-9 grid h-26 w-26 shrink-0 place-items-center rounded-full bg-paper transition-colors duration-300; }
+  .spot i::before { content: ''; @apply absolute inset-0 rounded-full border border-paper; animation: spot 2.6s ease-out infinite; }
+  .spot svg { @apply h-12 w-12 transition-transform duration-300; }
+  .spot span { @apply pointer-events-none -ml-2 rounded-full bg-paper px-12 text-13 font-medium leading-26 tracking-[0em] opacity-0 transition-[opacity,transform] duration-300 max-lg:hidden; transform: translateX(-.375rem); }
+  .spot:is(:hover, :focus-visible, [aria-expanded=true]) span { opacity: 1; transform: none; }
+  .spot[aria-expanded=true] i { @apply bg-ink text-paper; }
+  .spot[aria-expanded=true] svg { transform: rotate(45deg); }
+  .spot[aria-expanded=true] i::before { animation: none; opacity: 0; }
+  @keyframes spot { from { transform: none; opacity: .9; } 70%, to { transform: scale(1.9); opacity: 0; } }
+  #spot-card { @apply absolute inset-x-8 bottom-8 rounded-card bg-paper py-12 pl-16 pr-48 text-ink opacity-0 lg:inset-x-auto lg:bottom-27 lg:left-27 lg:w-340 lg:p-20; transform: translateY(.75rem); visibility: hidden; transition: opacity .3s, transform .4s cubic-bezier(.2, .8, .2, 1), visibility .3s; }
+  .asking #spot-card { opacity: 1; transform: none; visibility: visible; }
+  .spot-name { @apply text-16 font-medium leading-20 tracking-[-0.015em] lg:mt-12 lg:pr-24 lg:text-22 lg:leading-28; }
+  .spot-list { @apply mt-4 lg:mt-8 text-14 leading-20 text-mute max-sm:hidden; }
+  #spot-card a { @apply mt-4 inline-flex items-center gap-10 text-14 leading-24 lg:mt-16; }
+  #spot-card a svg { @apply transition-transform duration-300; }
+  #spot-card a:hover svg { transform: translateX(.25rem); }
+  #spot-card > button { @apply absolute right-4 top-4 grid h-44 w-44 place-items-center transition-opacity hover:opacity-60; }
+  @media (max-width: 1151px) { #show-pause { transition: color .15s, transform .4s; } .asking #show-pause { transform: translateY(-5rem); } }
+  @media (min-width: 640px) and (max-width: 1151px) { .asking #show-pause { transform: translateY(-6.5rem); } }
+  .shot { @apply relative block overflow-hidden rounded-card; }
+  .shot img { @apply absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out; }
+  .group:hover .shot img, .shot:hover img { @apply scale-105; }
+  .cap { @apply font-mono mt-10 flex justify-between text-12.5 font-medium uppercase leading-20 tracking-[-0.015em]; }
+  .meta { @apply font-mono flex justify-between text-12 leading-20 tracking-[-0.012em] text-mute; }
+  /* Numbers: a ruler with one tick per item, so the counts can be compared at a glance */
+  .stats { @apply mt-72 grid grid-cols-2 gap-x-20 gap-y-56 lg:mt-128 lg:grid-cols-4 lg:gap-x-27; --gap: .375rem; }
+  .stat { @apply relative flex flex-col-reverse justify-end pt-36 before:absolute before:-right-20 before:left-0 before:top-0 before:h-px before:bg-[#cfcac9] before:content-[''] even:before:right-0 lg:pt-44 lg:before:-right-27 lg:even:before:-right-27 lg:last:before:!right-0; }
+  .stat::after { content: ''; position: absolute; left: 0; top: 0; height: .875rem; width: calc((var(--n) - 1) * var(--gap) + 1.5px); background: repeating-linear-gradient(90deg, #222021 0 1.5px, transparent 1.5px var(--gap)); transition: clip-path 1.4s cubic-bezier(.3, 0, .2, 1); clip-path: inset(0); }
+  .stat.wait::after { clip-path: inset(0 100% 0 0); }
+  .stat dd { @apply -ml-4 text-80 font-light leading-72 tracking-[-0.04em] lg:-ml-6 lg:text-120 lg:leading-104; }
+  .stat dt { @apply mt-14 text-15.5 font-medium leading-22 lg:mt-20 lg:text-17 lg:leading-24; }
+  .stat dt span { @apply mt-2 block text-14 font-normal leading-20 text-mute lg:text-15 lg:leading-22; }
+  @media (max-width: 374px) { .stats { --gap: .3125rem; } }
+  @media (min-width: 1152px) { .stats { --gap: .625rem; } }
+  .svc { @apply flex min-h-190 flex-col sm:aspect-square justify-between rounded-card bg-panel px-17 pb-17 pt-15 transition-colors duration-500 hover:bg-[#424041]; }
+  .fold { @apply grid grid-rows-[0fr] transition-[grid-template-rows] duration-500; }
+  .fold > div { @apply invisible overflow-hidden transition-[visibility] duration-500; }
+  .open > .fold { @apply grid-rows-[1fr]; }
+  .open > .fold > div { @apply visible; }
+  .open .plus { @apply rotate-45; }
+  .foot-label { @apply font-mono text-13 font-normal leading-20 tracking-[-0.009em] text-mute; }
+  .foot :is(li, address, p) a { @apply relative inline-block transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:content-[''] hover:after:origin-left hover:after:scale-x-100; }
+  .foot a[aria-current]::after { transform: scaleX(1); }
+  .foot address a::after, .foot p a::after { bottom: -.0625rem; }
+  .foot address a::before, .foot p a::before { content: ''; position: absolute; inset: -.5rem 0; }  /* easier to tap */
+  /* Links that leave the site show an arrow */
+  .foot .out::before { content: ''; position: absolute; left: calc(100% + .5rem); top: 50%; width: .625rem; height: .625rem; margin-top: -.375rem; background: currentColor; opacity: 0; transform: translate(-.25rem, .25rem); transition: opacity .2s, transform .3s; clip-path: polygon(20% 0, 100% 0, 100% 80%, 86% 80%, 86% 24%, 10% 100%, 0 90%, 76% 14%, 20% 14%); }
+  .foot .out:is(:hover, :focus-visible)::before { opacity: 1; transform: none; }
+  @media (hover: hover) { .foot ul:hover a:not(:hover) { @apply text-mute; } }
+  @media (hover: none) { .foot .out::before { opacity: .45; transform: none; } }
+  .foot .mark img { @apply transition-transform duration-500; }
+  .foot .mark:hover img { transform: translateY(-.1875rem); }
+  .logo { @apply mr-41 flex shrink-0 items-center gap-8 text-19 font-semibold leading-28 tracking-[-0.033em] text-[#2a2321]; }
+  .logo svg { @apply h-28 w-28 fill-current; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

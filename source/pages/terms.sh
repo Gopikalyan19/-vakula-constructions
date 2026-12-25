@@ -1,0 +1,15 @@
+# Terms of Service. Change UPDATED whenever the wording changes.
+UPDATED="25 December 2026"
+. pages/legal-parts.sh
+part "Using this website" "You may browse this website and use it to contact us about a project. Please do not misuse it, try to disrupt it, or use it to send false or unlawful material." "By using the website, you accept these terms."
+part "Information on this website" "The content describes the kinds of work we do in general terms. It is not engineering, legal, or financial advice for your site." "We try to keep it accurate, but it may not always be complete or up to date. Please confirm anything important with us before relying on it."
+part "Enquiries and prices" "Sending an enquiry does not create a contract, and it does not commit you or us to any work." "A price is an offer only when we give it to you in writing. Work begins under a separate signed agreement or work order. If that document and these terms differ, that document applies."
+part "Photos and drawings" "Photos and drawings on this website are illustrative. Unless a caption says otherwise, they do not show projects completed by Vakula Constructions."
+part "Drawings you send us" "Files you send us remain yours. You allow us to use them to review and price your project, and you confirm that you have the right to share them."
+part "Ownership" "The Vakula Constructions name, logo, text, and design belong to us. Photos and other material may belong to others and are used with permission or under licence." "Please ask before copying or reusing any of it."
+part "Links to other websites" "Some links lead to websites and apps that we do not run, such as social networks and WhatsApp. We are not responsible for their content or how they work."
+part "Our responsibility" "We provide this website as it is. As far as the law allows, we are not liable for losses that come from using it or from it being unavailable." "Nothing here limits responsibility that cannot be limited by law, or our duties under a signed contract."
+part "Governing law" "These terms are governed by the laws of India."
+part "Changes to these terms" "We may update these terms. The version on this page, with its date, is the one that applies."
+part "Questions" "Write to us at $MAILTO."
+legal "Terms of Service" "The ground <br>rules." "These terms cover the use of this website. Construction work itself is always covered by a separate written agreement." "$(fact "An enquiry" "Commits no one")$(fact "Prices" "In writing only")$(fact "Work starts" "After signing")$(fact "Governing law" India)"

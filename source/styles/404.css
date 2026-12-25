@@ -1,0 +1,9 @@
+/* Page not found */
+#site-header.solid.at-top { border-color: transparent; }
+.gap-ruler { @apply mt-28 flex justify-between lg:mt-40; --gap: .375rem; }
+.gap-ruler span { height: .875rem; border-top: 1px solid #cfcac9; background: repeating-linear-gradient(90deg, #222021 0 1.5px, transparent 1.5px var(--gap)); animation: lay 1.4s cubic-bezier(.2, .7, .1, 1) both; }
+.gap-ruler span:first-child { width: 52%; }
+.gap-ruler span:last-child { width: 24%; animation-delay: .25s; }
+.code { @apply -ml-4 mt-40 font-light tracking-[-0.045em] lg:-ml-9 lg:mt-56; font-size: clamp(8rem, 24vw, 19rem); line-height: .8; }
+@media (min-width: 1152px) { .gap-ruler { --gap: .625rem; } }
+@keyframes lay { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

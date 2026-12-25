@@ -1,0 +1,75 @@
+/* Projects page */
+#site-header.solid.at-top { border-color: transparent; }
+#tabs ul { scrollbar-width: none; }
+#tabs ul::-webkit-scrollbar { display: none; }
+.tab { @apply relative whitespace-nowrap py-16 text-15 font-medium leading-20 tracking-[0em] text-mute transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0 after:h-2 after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 after:content-[''] hover:text-ink; }
+.tab:focus-visible { outline-offset: -2px; }
+.tab[aria-pressed=true] { @apply text-ink after:scale-x-100; }
+
+/* Gallery: rows of two and three share one height, so every row ends on a clean line */
+#grid { @apply grid grid-cols-1 gap-x-27 gap-y-36; }
+.tile { position: relative; min-width: 0; }
+.tile[hidden] { display: none; }
+.tile .shot { aspect-ratio: 4 / 3; }
+.tile .open::after { content: ''; position: absolute; inset: 0; cursor: pointer; }
+.tile .open:focus-visible { outline: none; }
+.tile .open:focus-visible::after { outline: 2px solid #222021; outline-offset: 4px; border-radius: .25rem; }
+@media (min-width: 640px) {
+  #grid { @apply grid-cols-2; }
+  .tile.odd { grid-column: span 2; }
+  .tile.odd .shot { aspect-ratio: 2 / 1; }
+}
+@media (min-width: 1152px) {
+  #grid { @apply grid-cols-12 gap-y-48; }
+  .tile, .tile.odd { grid-column: span var(--s, 6); }
+  .tile .shot, .tile.odd .shot { aspect-ratio: auto; height: var(--h, 32rem); }
+}
+
+/* Detail view */
+#sheet { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; @apply bg-paper text-ink; }
+#sheet::backdrop { background: #fefcfd; }
+.sheet-bar { @apply sticky top-0 z-10 flex h-66 items-center justify-between bg-paper px-20 lg:px-27; }
+.rnd { @apply grid h-40 w-40 place-items-center rounded-full border border-ink/25 transition-colors duration-300 hover:bg-ink hover:text-paper; }
+.rnd[hidden] { display: none; }
+.rnd svg { @apply h-14 w-14; }
+.rnd-dark { @apply border-coal bg-coal text-paper hover:bg-[#454243]; }
+.sheet-body { @apply grid gap-24 px-20 pb-40; }
+#s-shot { aspect-ratio: 4 / 3; }
+#s-shot img { transform: none !important; }
+#s-pk a { @apply flex items-center gap-12 border-t border-line py-11 text-15 leading-20 tracking-[0em] transition-colors duration-300 hover:text-mute; }
+#s-pk i { @apply h-10 w-10 shrink-0 border border-ink; }
+#s-pk b { @apply ml-auto text-14 font-normal text-mute; }
+#s-pk .core i { @apply bg-ink; }
+#s-pk .none { @apply text-mute; }
+#s-pk .none i { @apply border-line; }
+@media (min-width: 1152px) {
+  .sheet-body { grid-template-columns: 1fr 453px; grid-template-columns: 1fr 28.3125rem; min-height: calc(100vh - 4.125rem); @apply gap-54 px-27 pb-27; }
+  #s-shot { aspect-ratio: auto; height: calc(100vh - 4.125rem - 1.6875rem); position: sticky; top: 4.125rem; }
+}
+
+/* Movement: tiles glide to their new places, and a photo grows into the detail view */
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-old(photo), ::view-transition-new(photo) { width: 100%; height: 100%; object-fit: cover; }
+.sorting #site-header { view-transition-name: bar; }
+.sorting #tabs { view-transition-name: tabs; }
+
+/* Closing plot: an empty site at the end of the gallery */
+#plot { position: relative; @apply flex flex-col px-20 py-28 lg:min-h-520 lg:px-34 lg:py-32; }
+.edge { position: absolute; transition: transform 1.1s cubic-bezier(.6, 0, .1, 1); }
+.et, .eb { left: 0; right: 0; height: 1px; background: repeating-linear-gradient(90deg, #8d8887 0 7px, transparent 7px 13px); }
+.el, .er { top: 0; bottom: 0; width: 1px; background: repeating-linear-gradient(#8d8887 0 7px, transparent 7px 13px); }
+.et { top: 0; transform-origin: left; } .er { right: 0; transform-origin: top; } .eb { bottom: 0; transform-origin: right; } .el { left: 0; transform-origin: bottom; }
+.peg { position: absolute; width: .5625rem; height: .5625rem; margin: -.28125rem; background: #222021; transition: transform .4s .15s; }
+.js #plot:not(.set) :is(.et, .eb) { transform: scaleX(0); }
+.js #plot:not(.set) :is(.el, .er) { transform: scaleY(0); }
+.js #plot:not(.set) .peg { transform: scale(0); }
+.sight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.sight i { position: absolute; background: #e2dedd; }
+.sight i:first-child { top: 0; bottom: 0; width: 1px; transform: translateX(var(--x, 0)); }
+.sight i:last-child { left: 0; right: 0; height: 1px; transform: translateY(var(--y, 0)); }
+@media (hover: hover) { #plot:hover .sight { opacity: 1; } }
+.field { @apply block; }
+.field span { @apply block text-14 leading-20 tracking-[0em] text-mute; }
+.field input { @apply mt-6 block h-48 w-full rounded-none border-0 border-b border-ink/30 bg-transparent p-0 text-19 tracking-[-0.010em] text-ink transition-colors duration-300 placeholder:text-[#8d8887] hover:border-ink/60 lg:text-22; }
+.field input:focus { @apply border-ink; outline: none; box-shadow: 0 1px 0 #222021; }
