@@ -1,80 +1,125 @@
-# Vakula Constructions website
+# Vakula Constructions
 
-A website of seven main pages, plus Privacy, Terms, and a "page not found" page. Every page is one self-contained HTML file: styles, script, font, and images are inside it, so it opens directly in a browser and needs nothing installed. The one exception is the video at the top of Home, which is two separate files (`website/hero.mp4`, and `website/hero-phone.mp4` for phones) so the page stays quick to open. Without them, Home shows the photo.
+The website of Vakula Constructions, a civil contractor building highways, bridges, irrigation works, and urban infrastructure, along with commercial, industrial, and residential buildings.
 
-## Folders
+![Home page of the Vakula Constructions website](docs/home.jpg)
+
+## Overview
+
+- **Static HTML.** No server, database, or framework.
+- **Self-contained pages.** Styles, scripts, fonts, and images are built into each HTML file. Only the two Home page videos are separate files.
+- **Responsive.** Laid out for phones, tablets, and desktop screens.
+- **Accessible.** Semantic markup, image descriptions, keyboard-friendly menus, and support for reduced motion.
+- **Quick to start.** Text and menus load first, and the remaining photos follow.
+- **No cookies or trackers.**
+
+## Pages
+
+| Page | File | Purpose |
+| --- | --- | --- |
+| Home | `index.html` | Introduction to the company and its work |
+| About | `website/about.html` | Principles, process, and scope of work |
+| Quality & Safety | `website/quality.html` | Checks at each stage, concrete strength, and site safety |
+| Projects | `website/projects.html` | Types of project, with filters |
+| Expertise | `website/expertise.html` | Six construction sectors and six work packages |
+| Insights | `website/insights.html` | Short guides to how roads and buildings are made |
+| Contact | `website/contact.html` | Project enquiry form that opens as an email |
+| Privacy Policy | `website/privacy.html` | How enquiry details are handled |
+| Terms of Service | `website/terms.html` | Terms for using the website |
+| Not found | `404.html` | Shown for an address that does not exist |
+
+## Technology
+
+| Area | Used |
+| --- | --- |
+| Markup and scripts | HTML5 and plain JavaScript, with no runtime libraries |
+| Styles | Tailwind CSS 3.4.17 (standalone, included in the repository) |
+| Fonts | Overpass and Overpass Mono, embedded in each page |
+| Build | PowerShell, Bash, and Perl |
+
+## Getting started
+
+To view the site, clone the repository and open `index.html` in a browser. Nothing needs to be installed.
 
 ```
-Vakula/
-├── index.html            Home. The page visitors land on.
-├── 404.html             Shown when someone opens a wrong address
-├── website/              The other finished pages
-│   ├── about.html
-│   ├── quality.html
-│   ├── projects.html
-│   ├── expertise.html
-│   ├── insights.html
-│   ├── contact.html
-│   ├── privacy.html
-│   ├── terms.html
-│   ├── hero.mp4         The video at the top of Home
-│   ├── hero-phone.mp4   The same video, cut tall for phones
-│   ├── interchange.mp4  The flyover video further down Home
-│   └── interchange-phone.mp4  The same video, smaller for phones
-├── source/               What the pages are built from. Edit here.
-│   ├── settings.conf     Phone, WhatsApp, and office address
-│   ├── build.cmd         Double-click to rebuild the pages
-│   ├── build.ps1         The build itself
-│   ├── tailwind.config.js  Colours, type sizes, spacing
-│   ├── pages/            Text and layout of each page
-│   ├── styles/           base.css (shared) and one file per page
-│   ├── scripts/          One file per page (Home's script is in pages/home.sh)
-│   ├── images/           Photos and logos
-│   ├── video/            The two videos on Home
-│   ├── fonts/            Overpass and Overpass Mono (open licence)
-│   └── tools/            Tailwind and the page assembler
-└── README.md
+git clone https://github.com/Gopikalyan19/-vakula-constructions.git
 ```
 
-To publish, upload `index.html`, `404.html`, and the `website` folder together, keeping them side by side at the top level of the domain. Many hosts show `404.html` by themselves; on Apache hosting, add the line `ErrorDocument 404 /404.html` to `.htaccess`.
+To rebuild it you need Windows and [Git for Windows](https://git-scm.com), which includes Bash and Perl.
 
-Do not edit `index.html`, `404.html`, or the files in `website/`: the next build replaces them. Edit `source/` instead.
+1. Edit the files in `source/`.
+2. Run `source/build.cmd`.
+3. Open `index.html` to check the result.
 
-## Make a change
+> `index.html`, `404.html`, and everything in `website/` are generated. Changes made there are replaced by the next build.
 
-1. Edit the file in `source/`.
-2. Double-click `source/build.cmd`.
-3. Open `index.html` to check it.
+## Project structure
 
-Building needs Windows with [Git for Windows](https://git-scm.com) installed.
+```
+.
+├── index.html               Home page (generated)
+├── 404.html                 Not found page (generated)
+├── website/                 Other pages (generated) and videos
+├── docs/                    Images for this README
+└── source/
+    ├── build.cmd            Starts the build
+    ├── build.ps1            Build script
+    ├── settings.conf        Contact details, company record, certificates
+    ├── tailwind.config.js   Colours, type sizes, and spacing
+    ├── pages/               Content and layout of each page
+    ├── styles/              Shared styles and one file per page
+    ├── scripts/             Page scripts (Home's is in pages/home.sh)
+    ├── images/              Photos and logos
+    ├── video/               Home page videos
+    ├── fonts/               Font files and their licence
+    └── tools/               Tailwind and the page assembler
+```
+
+## Editing content
+
+All paths are inside `source/`.
 
 | To change | Edit |
 | --- | --- |
-| Phone, WhatsApp, office | `settings.conf` |
-| Company record on About (years, projects) | `TRACK` in `settings.conf` |
-| Certificates on Quality & Safety | `CERTS` in `settings.conf` |
-| Navbar, footer, menu (all pages) | `pages/home.sh` |
-| A page's text | `pages/<page>.sh` |
-| Privacy or Terms wording | `pages/privacy.sh`, `pages/terms.sh` (change the date at the top too) |
-| A project on the Projects page | its `item` line in `pages/projects.sh` |
-| An Insights article | its `article` block in `pages/insights.sh` |
-| The drawing at the top of Expertise | `pages/expertise-drawing.pl` |
-| A photo | replace the `.webp` file in `images/`, keeping its name |
-| The video at the top of Home | replace `video/hero.mp4` (wide, under 5 MB) and `video/hero-phone.mp4` (tall, under 2.5 MB), keeping their names (silent, 10 to 15 seconds). Also replace `herowide.webp` and `herophone.webp` in `images/shared/` with a still of each video's first frame |
-| The flyover video on Home | replace `video/interchange.mp4` and `video/interchange-phone.mp4` the same way, and `images/shared/interchange.webp` with a still of the first frame |
+| Phone, WhatsApp, and office address | `settings.conf` |
+| Company record on the About page | `TRACK` in `settings.conf` |
+| Certificates on the Quality & Safety page | `CERTS` in `settings.conf` |
+| Navigation, phone menu, and footer | `pages/home.sh` |
+| Text on a page | `pages/<page>.sh` |
+| A project type | Its `item` line in `pages/projects.sh` |
+| An article | Its `article` block in `pages/insights.sh` |
+| The Expertise drawing | `pages/expertise-drawing.pl` |
+| A photo | Replace the `.webp` file in `images/`, keeping its name |
 
-The opening video is [clip 100215](https://mixkit.co/free-stock-video/aerial-view-of-a-highway-bridge-100215/) and the flyover video is [clip 2034](https://mixkit.co/free-stock-video/aerial-shot-of-a-busy-avenue-in-the-city-2034/), both from Mixkit under the Mixkit Stock Video Free License: business use and editing allowed, no credit needed.
+### Videos
 
-## Before going live
+Each video on Home has a desktop file, a phone file, and a still of its first frame. Replace them together and keep the file names.
 
-- [ ] Add phone, WhatsApp, and office address in `settings.conf`
-- [ ] Add the company's real record (`TRACK` in `settings.conf`)
-- [ ] Confirm that hello@vakulaconstructions.com receives mail
-- [ ] Replace representative photos and project types with real ones
-- [ ] Have an engineer confirm the "Core" and "As needed" labels (Expertise and Projects)
-- [ ] Have an engineer read the three Insights articles
-- [ ] Confirm that every check, safety rule, and record on the Quality & Safety page matches how the company works, and have an engineer check the concrete strength curve
-- [ ] Add certificates (`CERTS` in `settings.conf`), if the company holds any
-- [ ] Point the social links in the footer to the company's own profiles
-- [ ] Have someone with legal knowledge read the Privacy and Terms pages
-- [ ] Update the Privacy page if you add analytics, embedded maps or video, or a form that sends by itself
+| Video | Files in `video/` | Stills in `images/shared/` |
+| --- | --- | --- |
+| Opening | `hero.mp4`, `hero-phone.mp4` | `herowide.webp`, `herophone.webp` |
+| Flyover | `interchange.mp4`, `interchange-phone.mp4` | `interchange.webp` |
+
+Use silent clips of 10 to 15 seconds, under 5 MB for desktop and 2.5 MB for phones. The points on the flyover video follow that exact clip, so a new clip needs new positions in the `spot` lines of `pages/home.sh`.
+
+## Deployment
+
+Upload `index.html`, `404.html`, and the `website/` folder to the top level of the domain, keeping them side by side. The `source/` and `docs/` folders are not needed on the server.
+
+Many hosts use `404.html` automatically. On Apache, add this line to `.htaccess`:
+
+```
+ErrorDocument 404 /404.html
+```
+
+## Credits
+
+- **Fonts:** [Overpass](https://github.com/RedHatOfficial/Overpass), under the SIL Open Font License 1.1.
+- **Videos:** [Highway bridge](https://mixkit.co/free-stock-video/aerial-view-of-a-highway-bridge-100215/) and [city flyover](https://mixkit.co/free-stock-video/aerial-shot-of-a-busy-avenue-in-the-city-2034/) from Mixkit, under the Mixkit Stock Video Free License.
+- **Photos:** Representative images, not completed Vakula Constructions projects.
+
+## Contact
+
+[hello@vakulaconstructions.com](mailto:hello@vakulaconstructions.com)
+
+© 2026 Vakula Constructions. All rights reserved.
