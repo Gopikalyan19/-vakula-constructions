@@ -319,7 +319,8 @@ $(for d in "prev|Previous|left-12 lg:left-22|M9 2 4 7l5 5" "next|Next|right-12 l
 $(for c in ${PHONEROW:+"$PHONEROW"} 'E-mail|<a href="mailto:hello@vakulaconstructions.com">hello@vakulaconstructions.com</a>' 'Enquiries|<a href="contact.html">Send project details</a>' 'We Work With|Main contractors, government agencies, developers' 'Work Packages|<a href="#packages">Earthwork to finishing</a>'; do echo "      <div><p class=\"foot-label mb-8\">${c%%|*}</p>${c#*|}</div>"; done)
     </address>
   </div>
-  <div class="mt-60 flex items-center gap-25 lg:mt-195"><span class="h-px flex-1 bg-line"></span><a href="#top" class="mark block" aria-label="Vakula Constructions, back to top"><img src="{{logo:dark}}" alt="Vakula Constructions" width="455" height="96" class="h-39 w-auto"></a><span class="h-px flex-1 bg-line"></span></div>
+  <img src="{{img:footer}}" alt="" aria-hidden="true" width="1622" height="590" class="foot-bridge">
+  <div class="relative flex items-center gap-25"><span class="h-px flex-1 bg-line"></span><a href="#top" class="mark block" aria-label="Vakula Constructions, back to top"><img src="{{logo:dark}}" alt="Vakula Constructions" width="455" height="96" class="h-39 w-auto"></a><span class="h-px flex-1 bg-line"></span></div>
   <div class="mt-18 flex flex-wrap justify-between gap-x-20 gap-y-8 text-13 font-medium leading-20 tracking-[-0.010em] lg:mt-9"><p>©2026 Vakula Constructions &nbsp;<span class="text-mute">•</span>&nbsp; All rights reserved</p><p><a href="terms.html">Terms of Service</a> &nbsp;<span class="text-mute">•</span>&nbsp; <a href="privacy.html">Privacy Policy</a></p></div>
 </footer>
 
