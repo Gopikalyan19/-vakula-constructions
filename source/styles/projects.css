@@ -73,3 +73,4 @@
 .field span { @apply block text-14 leading-20 tracking-[0em] text-mute; }
 .field input { @apply mt-6 block h-48 w-full rounded-none border-0 border-b border-ink/30 bg-transparent p-0 text-19 tracking-[-0.010em] text-ink transition-colors duration-300 placeholder:text-[#8d8887] hover:border-ink/60 lg:text-22; }
 .field input:focus { @apply border-ink; outline: none; box-shadow: 0 1px 0 #222021; }
+.dark #sheet::backdrop { background: #181718; }

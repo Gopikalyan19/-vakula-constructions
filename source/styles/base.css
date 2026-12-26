@@ -112,6 +112,16 @@
   .open .plus { @apply rotate-45; }
   .foot-label { @apply font-mono text-13 font-normal leading-20 tracking-[-0.009em] text-mute; }
   .foot-bridge { @apply pointer-events-none relative -mx-20 mt-44 -mb-24 h-240 w-[calc(100%+2.5rem)] max-w-none select-none object-cover object-top mix-blend-multiply sm:h-300 lg:-mx-27 lg:-mb-60 lg:mt-60 lg:h-auto lg:w-[calc(100%+3.375rem)]; }
+  /* Light and dark button: names the theme it switches to. Under the logo, or at the end of the last line on phones */
+  #theme { @apply absolute bottom-0 right-0 flex items-center gap-7 leading-20 transition-colors duration-200 hover:text-mute sm:max-lg:relative sm:max-lg:order-1 lg:left-1/2 lg:right-auto lg:-translate-x-1/2; }
+  #theme ~ p:last-child { @apply order-2; }
+  #theme::before { content: ''; position: absolute; inset: -.75rem -.75rem; }  /* easier to tap */
+  #theme svg { @apply h-15 w-15 overflow-visible; }
+  .to-light, .dark .to-dark { display: none; }
+  .dark .to-light { display: inline; }
+  #theme :is(.moon, .sun) { transform-origin: 50% 50%; transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+  #theme .sun, .dark #theme .moon { opacity: 0; transform: rotate(-60deg) scale(.4); }
+  .dark #theme .sun { opacity: 1; transform: none; }
   .foot :is(li, address, p) a { @apply relative inline-block transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:content-[''] hover:after:origin-left hover:after:scale-x-100; }
   .foot a[aria-current]::after { transform: scaleX(1); }
   .foot address a::after, .foot p a::after { bottom: -.0625rem; }
@@ -130,3 +140,10 @@
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
+/* Dark theme. The greys are flipped by tools/theme.pl; only pictures and browser parts are handled here. */
+.dark { color-scheme: dark; }
+.dark body { background-color: #fefcfd; }
+.dark :is(#pre img, .logo-dark, .m-logo img, .mark img) { filter: brightness(0) invert(.95); }
+/* Pictures that stand on the page itself have a night version, made from the same photo */
+.by-night, .dark .by-day { display: none !important; }
+.dark .by-night { display: block !important; mix-blend-mode: normal !important; }

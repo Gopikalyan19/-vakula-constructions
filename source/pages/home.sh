@@ -41,6 +41,7 @@ cat > .build/home.html <<H
 <link rel="icon" type="image/png" sizes="64x64" href="{{logo:icon}}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{logo:touch}}">
 <style>{{css}}</style>
+<script>try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {} // before the first paint</script>
 </head>
 <body class="overflow-x-hidden bg-paper font-sans text-16 text-ink">
 <div id="pre" aria-hidden="true"><div><img src="{{logo:dark}}" alt="" width="455" height="96"><b></b><i></i></div></div>
@@ -97,7 +98,7 @@ cat > .build/home.html <<H
   <video id="hero-video" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700" muted playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
   <div class="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/60 to-ink/80 lg:from-ink/70 lg:via-ink/40" aria-hidden="true"></div>
   <div class="pointer-events-none absolute inset-y-0 left-20 right-20 grid grid-cols-4 border-r border-white/10 lg:left-27 lg:right-27" aria-hidden="true"><i class="border-l border-white/10"></i><i class="border-l border-white/10"></i><i class="border-l border-white/10"></i><i class="border-l border-white/10"></i></div>
-  <div class="relative px-20 pt-315 lg:px-27 lg:pt-430">
+  <div class="hero-in relative px-20 pt-315 lg:px-27 lg:pt-430">
     <h1 class="text-26 leading-32 tracking-[-0.011em] sm:text-32 sm:leading-39 lg:text-46 lg:leading-55">Building roads, bridges, <br>and communities.</h1>
     <div class="mt-16 sm:mt-24 lg:mt-40 lg:grid lg:grid-cols-4">
       <p class="max-w-720 text-14 leading-21 tracking-[0em] sm:text-15 sm:leading-23 lg:col-span-3">We execute civil works from earthwork and deep foundations to pavements, structures, and finishing — for main contractors, government agencies, and developers.</p>
@@ -240,7 +241,9 @@ $(for s in "6|Construction sectors|Highways to housing" "6|Work packages|Earthwo
 </section>
 
 <section id="approach" aria-roledescription="carousel" aria-label="How we approach our work" class="relative flex h-560 items-center justify-center overflow-hidden bg-coal text-paper lg:h-819">
-  <img src="{{img:testi}}" alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy"><div class="absolute inset-0 bg-[#171310]/65" aria-hidden="true"></div>
+  <img src="{{img:approach}}" alt="" class="dusk" loading="lazy">
+  <video id="approach-video" class="dusk opacity-0 transition-opacity duration-700" muted playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+  <div class="absolute inset-0 bg-ink/50" aria-hidden="true"></div>
   <figure id="slide" class="relative flex flex-col items-center px-64 text-center transition-opacity duration-300" aria-live="polite">
     <blockquote class="max-w-900 text-20 leading-28 tracking-[-0.029em] lg:text-24 lg:leading-34" data-quote>Good construction starts below the surface. We treat excavation, compaction, and foundations with the same care as the structure you see above them.</blockquote>
     <figcaption class="mt-30 flex items-center gap-10 text-left">
@@ -249,6 +252,7 @@ $(for s in "6|Construction sectors|Highways to housing" "6|Work packages|Earthwo
     </figcaption>
   </figure>
 $(for d in "prev|Previous|left-12 lg:left-22|M9 2 4 7l5 5" "next|Next|right-12 lg:right-23|m5 2 5 5-5 5"; do IFS='|' read -r i l c p <<<"$d"; echo "  <button data-step=\"$i\" aria-label=\"$l slide\" class=\"absolute top-1/2 grid h-35 w-35 -translate-y-1/2 place-items-center rounded-full bg-white/20 transition-colors hover:bg-white/40 $c\"><svg class=\"h-17 w-17\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" aria-hidden=\"true\"><path d=\"$p\"/></svg></button>"; done)
+  <button id="approach-pause" type="button" hidden class="absolute bottom-8 right-20 py-12 font-mono text-12 leading-20 tracking-[0em] text-white/60 transition-colors hover:text-white lg:right-27">[PAUSE VIDEO]</button>
   <div id="dots" class="absolute bottom-19 left-1/2 flex -translate-x-1/2 rounded-full bg-white/10 px-2.5"></div>
 </section>
 
@@ -292,7 +296,7 @@ $(for d in "prev|Previous|left-12 lg:left-22|M9 2 4 7l5 5" "next|Next|right-12 l
 
 <section id="contact" aria-labelledby="h-contact" class="relative overflow-hidden bg-coal px-20 py-57 lg:grid lg:h-800 lg:items-center">
   <img src="{{img:cta}}" alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy"><div class="absolute inset-0 bg-[#171310]/45" aria-hidden="true"></div>
-  <div class="relative mx-auto max-w-552 overflow-hidden rounded-card bg-paper lg:grid lg:max-w-1120 lg:grid-cols-[29rem_1fr]">
+  <div class="page relative mx-auto max-w-552 overflow-hidden rounded-card bg-paper lg:grid lg:max-w-1120 lg:grid-cols-[29rem_1fr]">
     <div class="shot !rounded-none aspect-[3/2] lg:aspect-auto"><img src="{{img:card}}" alt="Orange tower crane against a deep blue sky" loading="lazy"></div>
     <div class="flex flex-col px-22 pb-6 pt-28 lg:px-44 lg:pb-14 lg:pt-44">
       <p class="eyebrow">Start a project</p>
@@ -319,9 +323,9 @@ $(for d in "prev|Previous|left-12 lg:left-22|M9 2 4 7l5 5" "next|Next|right-12 l
 $(for c in ${PHONEROW:+"$PHONEROW"} 'E-mail|<a href="mailto:hello@vakulaconstructions.com">hello@vakulaconstructions.com</a>' 'Enquiries|<a href="contact.html">Send project details</a>' 'We Work With|Main contractors, government agencies, developers' 'Work Packages|<a href="#packages">Earthwork to finishing</a>'; do echo "      <div><p class=\"foot-label mb-8\">${c%%|*}</p>${c#*|}</div>"; done)
     </address>
   </div>
-  <img src="{{img:footer}}" alt="" aria-hidden="true" width="1622" height="590" class="foot-bridge">
+  <img src="{{img:footer}}" alt="" aria-hidden="true" width="1622" height="590" class="foot-bridge by-day"><img src="{{img:footernight}}" alt="" aria-hidden="true" width="1622" height="590" class="foot-bridge by-night">
   <div class="relative flex items-center gap-25"><span class="h-px flex-1 bg-line"></span><a href="#top" class="mark block" aria-label="Vakula Constructions, back to top"><img src="{{logo:dark}}" alt="Vakula Constructions" width="455" height="96" class="h-39 w-auto"></a><span class="h-px flex-1 bg-line"></span></div>
-  <div class="mt-18 flex flex-wrap justify-between gap-x-20 gap-y-8 text-13 font-medium leading-20 tracking-[-0.010em] lg:mt-9"><p>©2026 Vakula Constructions &nbsp;<span class="text-mute">•</span>&nbsp; All rights reserved</p><p><a href="terms.html">Terms of Service</a> &nbsp;<span class="text-mute">•</span>&nbsp; <a href="privacy.html">Privacy Policy</a></p></div>
+  <div class="relative mt-18 flex flex-wrap justify-between gap-x-20 gap-y-8 text-13 font-medium leading-20 tracking-[-0.010em] lg:mt-20"><button id="theme" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3z"/><g class="sun"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v1.7M10 16.5v1.7M1.8 10h1.7M16.5 10h1.7M4.2 4.2l1.2 1.2M14.6 14.6l1.2 1.2M4.2 15.8l1.2-1.2M14.6 5.4l1.2-1.2"/></g></svg><span class="to-dark">Dark<span class="sr-only"> theme</span></span><span class="to-light">Light<span class="sr-only"> theme</span></span></button><p>©2026 Vakula Constructions &nbsp;<span class="text-mute">•</span>&nbsp; All rights reserved</p><p><a href="terms.html">Terms of Service</a> &nbsp;<span class="text-mute">•</span>&nbsp; <a href="privacy.html">Privacy Policy</a></p></div>
 </footer>
 
 <dialog id="menu" aria-label="Menu" class="m-0 h-fit max-h-full w-full max-w-none overflow-y-auto overscroll-contain rounded-b-card bg-paper p-0 text-ink">
@@ -373,6 +377,19 @@ $(for c in ${PHONEROW:+"$PHONEROW"} 'E-mail|<a href="mailto:hello@vakulaconstruc
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && dropBtn.getAttribute('aria-expanded') === 'true') { setDrop(false); dropBtn.focus(); } });
   document.addEventListener('pointerdown', e => { if (!drop.contains(e.target)) setDrop(false); });
 
+  // Light and dark: the button in the footer. The choice stays in this browser, and every page follows it.
+  const theme = \$('#theme'), root2 = document.documentElement;
+  const paint = dark => root2.classList.toggle('dark', dark);
+  const saved = () => { try { return localStorage.getItem('theme') === 'dark'; } catch (e) { return root2.classList.contains('dark'); } };
+  paint(saved());
+  theme.onclick = () => {
+    const dark = !root2.classList.contains('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    if (document.startViewTransition && !still) document.startViewTransition(() => paint(dark)); else paint(dark);
+  };
+  addEventListener('storage', e => { if (e.key === 'theme') paint(e.newValue === 'dark'); });
+  addEventListener('pageshow', e => { if (e.persisted) paint(saved()); });
+
   // Accordions (FAQ keeps one answer open at a time)
   const setFold = (b, open) => { b.setAttribute('aria-expanded', open); b.closest('li').classList.toggle('open', open); };
   \$\$('[data-fold]').forEach(b => b.onclick = () => {
@@ -388,7 +405,7 @@ $(for c in ${PHONEROW:+"$PHONEROW"} 'E-mail|<a href="mailto:hello@vakulaconstruc
 
   // Approach slider
   const slides = [
-    [\$('[data-quote]').textContent, \$('[data-name]').textContent, \$('[data-role]').textContent],
+    ['quote', 'name', 'role'].map(k => \$('#slide [data-' + k + ']').textContent),
     ['Every layer matters. From sub-base to final surface, a road is only as strong as the layer beneath it, so each one is built up in sequence.', 'Built in Layers', 'Our approach – Vakula Constructions'],
     ['Water is the hardest test of any structure. Drains, culverts, and waterproofing are planned into the work, not left until the end.', 'Drainage by Design', 'Our approach – Vakula Constructions'],
     ['Clear packages make clear projects. You know exactly which activities we are executing and where our scope begins and ends.', 'Defined Scope', 'Our approach – Vakula Constructions'],
@@ -404,11 +421,20 @@ $(for c in ${PHONEROW:+"$PHONEROW"} 'E-mail|<a href="mailto:hello@vakulaconstruc
   const mark = () => [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === at));
   const go = i => {
     at = (i + slides.length) % slides.length; mark(); slide.style.opacity = 0; clearTimeout(timer);
-    timer = setTimeout(() => { ['quote', 'name', 'role'].forEach((k, n) => \$('[data-' + k + ']').textContent = slides[at][n]); slide.style.opacity = 1; }, still ? 0 : 300);
+    timer = setTimeout(() => { ['quote', 'name', 'role'].forEach((k, n) => \$('#slide [data-' + k + ']').textContent = slides[at][n]); slide.style.opacity = 1; }, still ? 0 : 300);
   };
   mark();
   \$\$('[data-step]').forEach(b => b.onclick = () => go(at + (b.dataset.step === 'next' ? 1 : -1)));
   \$('#approach').addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); });
+
+  // Swipe between the slides on touch screens
+  const hall = \$('#approach'); let from = null;
+  hall.addEventListener('touchstart', e => { from = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  hall.addEventListener('touchend', e => {
+    if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.clientX, dy = e.changedTouches[0].clientY - from.clientY; from = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) go(at + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 
   // Points on the flyover video: they follow the road and buildings as the camera moves, and open a small card
   const spots = \$\$('.spot'), card = \$('#spot-card'), clip = \$('#show-video'), stage = \$('#showcase').firstElementChild, layer = \$('#spots');
@@ -477,6 +503,39 @@ $(for c in ${PHONEROW:+"$PHONEROW"} 'E-mail|<a href="mailto:hello@vakulaconstruc
   addEventListener('scroll', queue, { passive: true }); addEventListener('resize', () => { layout(); onScroll(); }); layout(); onScroll();
   document.fonts.ready.then(() => { layout(); onScroll(); });
 
+  // Arrivals: photos uncover and headings and tiles rise as they come into view, once. Anything already on screen is left alone.
+  const arrive = new IntersectionObserver(es => {
+    let n = 0;
+    es.forEach(e => {
+      const t = e.target;
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+      arrive.unobserve(t); t.style.setProperty('--wait', (e.isIntersecting ? n++ : 0) * 70 + 'ms'); t.classList.remove('wait');
+      setTimeout(() => { t.classList.remove('arrive'); t.style.removeProperty('--wait'); }, 1900);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  \$\$('main .h-sec:not(#statement), main .shot, #expertise > ul > li:not(.shot)').forEach(t => {
+    if (t.closest('#contact') || t.getBoundingClientRect().top < innerHeight) return;
+    t.classList.add('arrive', 'wait'); arrive.observe(t);
+  });
+
+  // Mouse only: a soft light follows the pointer over the sector tiles, and a small round label over photos that open a page
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    \$\$('#expertise .svc').forEach(t => t.addEventListener('pointermove', e => {
+      const b = t.getBoundingClientRect(); t.style.setProperty('--x', e.clientX - b.left + 'px'); t.style.setProperty('--y', e.clientY - b.top + 'px');
+    }));
+    const tag = document.createElement('div'); tag.id = 'tag'; tag.setAttribute('aria-hidden', 'true'); tag.innerHTML = '<span></span>'; document.body.append(tag);
+    let x = 0, y = 0, tx = 0, ty = 0, moving = false;
+    const glide = () => {
+      x += (tx - x) * .2; y += (ty - y) * .2; tag.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      moving = Math.abs(tx - x) + Math.abs(ty - y) > .3; if (moving) requestAnimationFrame(glide);
+    };
+    \$\$('#projects a .shot, #insights a .shot').forEach(s => {
+      s.addEventListener('pointerenter', e => { tag.firstChild.textContent = s.closest('#insights') ? 'Read' : 'View'; if (!tag.classList.contains('on')) { x = e.clientX; y = e.clientY; } tag.classList.add('on'); });
+      s.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!moving) { moving = true; requestAnimationFrame(glide); } });
+      s.addEventListener('pointerleave', () => tag.classList.remove('on'));
+    });
+  }
+
   // Stat counters
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
@@ -509,7 +568,7 @@ $(for c in ${PHONEROW:+"$PHONEROW"} 'E-mail|<a href="mailto:hello@vakulaconstruc
     }, { rootMargin: '150px 0px' }).observe(film);
   };
   if (!still && !link.saveData && !/2g|3g/.test(link.effectiveType || '')) {
-    const begin = () => { reel('hero', 'hero'); reel('show', 'interchange'); };
+    const begin = () => { reel('hero', 'hero'); reel('show', 'interchange'); reel('approach', 'approach'); };
     if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
   }
 })();

@@ -2,9 +2,9 @@
 #site-header.solid.at-top { border-color: transparent; }
 
 /* Opening photo: its sky is the page's own white, so the scaffold stands on the page without a frame */
-#scaffold { @apply mt-28 block w-full; mix-blend-mode: multiply; mask: linear-gradient(90deg, transparent, #000 18%), linear-gradient(transparent, #000 22%); mask-composite: intersect; }
-@media (max-width: 1151px) { section:has(> #scaffold) { @apply flex flex-col-reverse; } #scaffold { margin-right: -1.25rem; width: calc(100% + 1.25rem); max-width: none; } }
-@media (min-width: 1152px) { #scaffold { position: absolute; right: 0; bottom: 0; margin: 0; width: 62.5rem; } }
+.scaffold { @apply mt-28 block w-full; mix-blend-mode: multiply; mask: linear-gradient(90deg, transparent, #000 18%), linear-gradient(transparent, #000 22%); mask-composite: intersect; }
+@media (max-width: 1151px) { section:has(> .scaffold) { @apply flex flex-col-reverse; } .scaffold { margin-right: -1.25rem; width: calc(100% + 1.25rem); max-width: none; } }
+@media (min-width: 1152px) { .scaffold { position: absolute; right: 0; bottom: 0; margin: 0; width: 62.5rem; } }
 
 /* Checks: three ticks, then the barrier lifts and the next step may start */
 .gate { @apply border-t border-line py-22 lg:grid lg:grid-cols-[13.5rem_1fr_17.5rem] lg:items-center lg:py-0; }
@@ -41,7 +41,7 @@
 .fill { fill: #f3f1f0; }
 .curve { fill: none; stroke: #222021; stroke-width: 2; stroke-linejoin: round; }
 .curve.faint { stroke: #c9c4c3; stroke-width: 1.2; }
-.mark { @apply absolute left-0 mt-6 font-mono text-12 leading-16 text-mute; }
+.level-mark { @apply absolute left-0 mt-6 font-mono text-12 leading-16 text-mute; }
 #dot { @apply pointer-events-none absolute -ml-7 -mt-7 h-14 w-14 rounded-full border-2 border-ink bg-paper; }
 .ruler { @apply relative h-44; background: repeating-linear-gradient(90deg, #222021 0 1px, transparent 1px calc((100% - 1px) / 28)) 0 0 / 100% .625rem no-repeat; }
 .ruler b { @apply pointer-events-none absolute left-0 top-0 h-3 bg-ink; width: var(--at); }

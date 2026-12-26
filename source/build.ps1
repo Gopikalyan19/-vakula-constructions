@@ -34,11 +34,12 @@ foreach ($page in 'home', 'about', 'quality', 'projects', 'expertise', 'contact'
   $styles = 'styles/base.css'
   if ($page -ne 'home') {
     Invoke-Step $page { & $bash -c "bash pages/$page.sh > .build/$page.body.html && perl tools/assemble.pl $page" }
-    $sheet = if ($page -in 'privacy', 'terms') { 'legal' } else { $page }
-    $styles += " styles/$sheet.css"
   }
+  $sheet = if ($page -in 'privacy', 'terms') { 'legal' } else { $page }
+  $styles += " styles/$sheet.css"
   Invoke-Step "$page styles" { & $bash -c "cat $styles > .build/$page.in.css" }
   Invoke-Step "$page Tailwind" { cmd /c "tools\tailwindcss.exe -c tailwind.config.js --content .build/$page.html -i .build/$page.in.css -o .build/$page.css --minify >.build\$page.log 2>&1" }
+  Invoke-Step "$page dark theme" { & $bash -c "perl tools/theme.pl .build/$page.css" }
 
   $html = [IO.File]::ReadAllText("$root\.build\$page.html").Replace('{{css}}', $font + [IO.File]::ReadAllText("$root\.build\$page.css"))
   # Fast start: the text, scripts and first photo come first in the file. The other photos, and the logos in the footer and

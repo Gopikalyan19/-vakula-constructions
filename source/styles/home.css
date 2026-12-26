@@ -1,0 +1,30 @@
+@layer components {
+  /* Hero words rise in once the preloader lifts */
+  .hero-in > h1, .hero-in > div > * { animation: hero-in .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .hero-in > div > p { animation-delay: .12s; }
+  .hero-in > div > a { animation-delay: .24s; }
+  .loading:not(.loaded) .hero-in * { animation-play-state: paused; }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(1.25rem); } }
+  /* Arrivals while scrolling: photos uncover from the bottom, headings and tiles rise */
+  .arrive:not(.shot) { transition: opacity .8s var(--wait, 0s), transform .9s cubic-bezier(.2, .7, .2, 1) var(--wait, 0s); }
+  .arrive.wait:not(.shot) { opacity: 0; transform: translateY(1.5rem); }
+  .arrive.shot img { clip-path: inset(0); transition: clip-path 1.1s cubic-bezier(.6, 0, .1, 1) var(--wait, 0s), transform 1.5s cubic-bezier(.2, .7, .2, 1) var(--wait, 0s); }
+  .arrive.wait.shot img { clip-path: inset(100% 0 0 0); transform: scale(1.12); }
+  @media print { .arrive.wait, .arrive.wait img { opacity: 1 !important; transform: none !important; clip-path: none !important; } }
+  /* Sector tiles: a soft light under the pointer */
+  #expertise .svc { @apply relative overflow-hidden; }
+  #expertise .svc::after { content: ''; @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500; background: radial-gradient(14rem circle at var(--x, 50%) var(--y, 50%), rgb(255 255 255 / .11), transparent); }
+  @media (hover: hover) { #expertise .svc:hover::after { opacity: 1; } }
+  /* Open rows: the number fills in and the lines follow one after another */
+  :is(#packages, #process) [data-fold] > span:first-child { transition: background-color .3s, color .3s; }
+  #packages .open [data-fold] > span:first-child { @apply bg-paper text-ink; }
+  #process .open [data-fold] > span:first-child { @apply bg-ink text-paper; }
+  :is(#packages, #process) .open > .fold :is(ul > li, p) { animation: hero-in .5s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(.08s + var(--i, 0) * .05s); }
+  #packages .fold li:nth-child(2) { --i: 1; } #packages .fold li:nth-child(3) { --i: 2; } #packages .fold li:nth-child(4) { --i: 3; } #packages .fold li:nth-child(5) { --i: 4; }
+  /* Our approach: the still and its video, both in charcoal tones, framed on the building */
+  .dusk { @apply absolute inset-0 h-full w-full object-cover; object-position: 8% 50%; filter: grayscale(1) contrast(1.12); }
+  /* Round label that follows the mouse over photos */
+  #tag { @apply pointer-events-none fixed left-0 top-0 z-30; }
+  #tag span { @apply -ml-36 -mt-36 grid h-72 w-72 place-items-center rounded-full bg-paper text-14 font-medium text-ink opacity-0; transform: scale(.4); transition: opacity .25s, transform .4s cubic-bezier(.2, .8, .2, 1); }
+  #tag.on span { opacity: 1; transform: none; }
+}

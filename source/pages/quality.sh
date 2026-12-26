@@ -10,7 +10,8 @@ certs(){ [ ${#CERTS[@]} = 0 ] && return; local c; echo "<h3 class=\"mt-48 text-1
 cat <<H
 <main id="main">
 <section aria-labelledby="h-quality" class="relative overflow-hidden px-20 pt-102 lg:px-27 lg:pt-150">
-  <img id="scaffold" src="{{img:qscaffold}}" alt="Workers in helmets and vests high on a tall scaffold" fetchpriority="high">
+  <img class="scaffold by-day" src="{{img:qscaffold}}" alt="Workers in helmets and vests high on a tall scaffold" fetchpriority="high">
+  <img class="scaffold by-night" src="{{img:qscaffoldnight}}" alt="Workers in helmets and vests high on a tall scaffold">
   <div class="relative lg:flex lg:h-590 lg:flex-col lg:justify-between lg:pb-20">
     <div><p class="eyebrow">Quality &amp; Safety</p>
     <h1 id="h-quality" class="mt-16 text-44 leading-48 tracking-[-0.030em] lg:-ml-4 lg:mt-20 lg:text-86 lg:leading-88">Checked <br>before it’s <br>covered.</h1></div>
@@ -52,7 +53,7 @@ cat <<H
         <path class="curve faint" id="curve-all"/>
         <path class="curve" id="curve"/>
       </svg>
-      <span class="mark" style="top:0">100%</span><span class="mark" style="top:50%">50%</span><i id="dot" aria-hidden="true"></i></div>
+      <span class="level-mark" style="top:0">100%</span><span class="level-mark" style="top:50%">50%</span><i id="dot" aria-hidden="true"></i></div>
       <div class="ruler"><b aria-hidden="true"></b><input id="days" type="range" min="0" max="28" step="0.1" value="7" aria-label="Days since the concrete was poured"></div>
       <div class="ticks" aria-hidden="true">$(for d in 0 7 14 21 28; do echo "<span style=\"left:calc($d / 28 * 100%)\">$([ $d = 0 ] && echo Day 0 || echo $d)</span>"; done)</div>
     </div>

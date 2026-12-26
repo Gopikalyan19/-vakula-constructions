@@ -7,7 +7,7 @@ The website of Vakula Constructions, a civil contractor building highways, bridg
 ## Overview
 
 - **Static HTML.** No server, database, or framework.
-- **Self-contained pages.** Styles, scripts, fonts, and images are built into each HTML file. Only the two Home page videos are separate files.
+- **Self-contained pages.** Styles, scripts, fonts, and images are built into each HTML file. Only the three Home page videos are separate files.
 - **Responsive.** Laid out for phones, tablets, and desktop screens.
 - **Accessible.** Semantic markup, image descriptions, keyboard-friendly menus, and support for reduced motion.
 - **Quick to start.** Text and menus load first, and the remaining photos follow.
@@ -99,6 +99,7 @@ Each video on Home has a desktop file, a phone file, and a still of its first fr
 | --- | --- | --- |
 | Opening | `hero.mp4`, `hero-phone.mp4` | `herowide.webp`, `herophone.webp` |
 | Flyover | `interchange.mp4`, `interchange-phone.mp4` | `interchange.webp` |
+| Our approach | `approach.mp4`, `approach-phone.mp4` | `approach.webp` |
 
 Use silent clips of 10 to 15 seconds, under 5 MB for desktop and 2.5 MB for phones. The points on the flyover video follow that exact clip, so a new clip needs new positions in the `spot` lines of `pages/home.sh`.
 
@@ -115,7 +116,7 @@ ErrorDocument 404 /404.html
 ## Credits
 
 - **Fonts:** [Overpass](https://github.com/RedHatOfficial/Overpass), under the SIL Open Font License 1.1.
-- **Videos:** [Highway bridge](https://mixkit.co/free-stock-video/aerial-view-of-a-highway-bridge-100215/) and [city flyover](https://mixkit.co/free-stock-video/aerial-shot-of-a-busy-avenue-in-the-city-2034/) from Mixkit, under the Mixkit Stock Video Free License.
+- **Videos:** [Highway bridge](https://mixkit.co/free-stock-video/aerial-view-of-a-highway-bridge-100215/), [city flyover](https://mixkit.co/free-stock-video/aerial-shot-of-a-busy-avenue-in-the-city-2034/), and [building at sunset](https://mixkit.co/free-stock-video/sunset-behind-a-building-under-construction-3971/) from Mixkit, under the Mixkit Stock Video Free License.
 - **Photos:** Representative images, not completed Vakula Constructions projects.
 
 ## Contact
