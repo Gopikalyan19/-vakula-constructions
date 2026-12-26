@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /source/
+Disallow: /docs/
+
+Sitemap: https://vakulaconstructions.com/sitemap.xml

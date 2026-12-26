@@ -51,7 +51,7 @@ To rebuild it you need Windows and [Git for Windows](https://git-scm.com), which
 2. Run `source/build.cmd`.
 3. Open `index.html` to check the result.
 
-> `index.html`, `404.html`, and everything in `website/` are generated. Changes made there are replaced by the next build.
+> `index.html`, `404.html`, `robots.txt`, `sitemap.xml`, and everything in `website/` are generated. Changes made there are replaced by the next build.
 
 ## Project structure
 
@@ -59,6 +59,8 @@ To rebuild it you need Windows and [Git for Windows](https://git-scm.com), which
 .
 ├── index.html               Home page (generated)
 ├── 404.html                 Not found page (generated)
+├── robots.txt              Rules for search engines (generated)
+├── sitemap.xml             List of pages for search engines (generated)
 ├── website/                 Other pages (generated) and videos
 ├── docs/                    Images for this README
 └── source/
@@ -81,6 +83,7 @@ All paths are inside `source/`.
 
 | To change | Edit |
 | --- | --- |
+| The website's address, for search engines | `SITE` in `settings.conf` |
 | Phone, WhatsApp, and office address | `settings.conf` |
 | Company record on the About page | `TRACK` in `settings.conf` |
 | Certificates on the Quality & Safety page | `CERTS` in `settings.conf` |
@@ -105,7 +108,7 @@ Use silent clips of 10 to 15 seconds, under 5 MB for desktop and 2.5 MB for phon
 
 ## Deployment
 
-Upload `index.html`, `404.html`, and the `website/` folder to the top level of the domain, keeping them side by side. The `source/` and `docs/` folders are not needed on the server.
+Set `SITE` in `source/settings.conf` to the final address and build once. Then upload `index.html`, `404.html`, `robots.txt`, `sitemap.xml`, and the `website/` folder to the top level of the domain, keeping them side by side. The `source/` and `docs/` folders are not needed on the server.
 
 Many hosts use `404.html` automatically. On Apache, add this line to `.htaccess`:
 

@@ -76,5 +76,14 @@ foreach ($page in 'home', 'about', 'quality', 'projects', 'expertise', 'contact'
   "{0,-24}{1,6} KB" -f $name, [int]($html.Length / 1KB)
 }
 Copy-Item "$root\video\*.mp4" $out -Force   # Home's opening video (wide, and a tall cut for phones), kept outside the pages
+
+# For search engines: robots.txt says what may be visited, sitemap.xml lists the pages
+$site = [regex]::Match([IO.File]::ReadAllText("$root\settings.conf"), '(?m)^SITE="(https?://[^"/]+)/?"').Groups[1].Value
+if (-not $site) { throw 'SITE in settings.conf must be an address such as "https://example.com"' }
+$top = Split-Path $root
+[IO.File]::WriteAllText("$top\robots.txt", "User-agent: *`nDisallow: /source/`nDisallow: /docs/`n`nSitemap: $site/sitemap.xml`n", $utf8)
+$urls = @('') + ('about', 'quality', 'projects', 'expertise', 'insights', 'contact', 'privacy', 'terms' | ForEach-Object { "website/$_.html" })
+$list = ($urls | ForEach-Object { "  <url><loc>$site/$_</loc></url>`n" }) -join ''
+[IO.File]::WriteAllText("$top\sitemap.xml", "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n$list</urlset>`n", $utf8)
 Remove-Item -Recurse -Force "$root\.build"
 "Done: open $(Split-Path $root)\index.html"
